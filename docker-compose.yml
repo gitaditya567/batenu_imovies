@@ -1,0 +1,25 @@
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    ports: ["27017:27017"]
+    volumes: [mongo-data:/data/db]
+
+  api:
+    build: ./server
+    env_file: ./server/.env
+    environment:
+      MONGODB_URI: mongodb://mongo:27017/bateu
+    ports: ["5000:5000"]
+    depends_on: [mongo]
+
+  web:
+    build: ./client
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:5000/api
+      API_URL_INTERNAL: http://api:5000/api
+    ports: ["3000:3000"]
+    depends_on: [api]
+
+volumes:
+  mongo-data:

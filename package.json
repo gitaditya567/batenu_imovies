@@ -1,0 +1,22 @@
+{
+  "name": "bateu-imoveis",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bateu Imóveis — portal imobiliário (MERN: MongoDB, Express, React/Next.js, Node)",
+  "workspaces": ["server", "client"],
+  "scripts": {
+    "dev": "concurrently -n api,web -c blue,green \"npm:dev -w server\" \"npm:dev -w client\"",
+    "build": "npm run build -w client",
+    "start": "concurrently -n api,web \"npm:start -w server\" \"npm:start -w client\"",
+    "seed": "npm run seed -w server",
+    "photos": "npm run photos -w server",
+    "test": "npm test -w server",
+    "lint": "npm run lint -w server && npm run lint -w client",
+    "format": "prettier --write ."
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0",
+    "prettier": "^3.3.3"
+  },
+  "engines": { "node": ">=20" }
+}
