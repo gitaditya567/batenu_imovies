@@ -59,7 +59,7 @@ export default function SearchBox() {
             </button>
           ))}
         </div>
-        <div className="grid grid-cols-1 gap-3 p-5 md:grid-cols-[170px_minmax(0,1fr)_160px_auto]">
+        <div className="grid grid-cols-1 gap-3 p-5 md:grid-cols-[170px_minmax(0,1fr)_185px_auto]">
           <select className={selectCls} value={type} onChange={(e) => setType(e.target.value)} aria-label="Tipo de imóvel">
             <option value="">Todos os tipos</option>
             {PROPERTY_TYPES.map((t) => (

@@ -1,11 +1,12 @@
 import Image from 'next/image';
+import { asset } from '@/lib/constants';
 import Logo from '@/components/layout/Logo';
 
 export default function AuthShell({ title, subtitle, children }) {
   return (
     <div className="grid min-h-[calc(100vh-88px)] lg:grid-cols-2">
       <div className="relative hidden overflow-hidden bg-black lg:block">
-        <Image src="/images/login-fachada.jpg" alt="" fill sizes="50vw" className="object-cover opacity-40" priority />
+        <Image src={asset('/images/login-fachada.jpg')} alt="" fill sizes="50vw" className="object-cover opacity-40" priority />
         <div className="relative flex h-full flex-col justify-between p-12 text-white">
           <Logo variant="color" full />
           <div>

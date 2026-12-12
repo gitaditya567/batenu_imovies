@@ -16,7 +16,15 @@ export function createApp() {
   app.set('trust proxy', 1);
 
   app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
-  app.use(cors({ origin: env.clientUrl.split(','), credentials: true }));
+  // CLIENT_URL may include a sub-path (https://domain.com/imoveis); CORS compares only the origin.
+  const allowedOrigins = env.clientUrl.split(',').map((u) => {
+    try {
+      return new URL(u.trim()).origin;
+    } catch {
+      return u.trim();
+    }
+  });
+  app.use(cors({ origin: allowedOrigins, credentials: true }));
   app.use(compression());
   if (!env.isTest) app.use(morgan(env.isProd ? 'combined' : 'dev'));
 

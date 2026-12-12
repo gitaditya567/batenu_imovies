@@ -49,5 +49,10 @@ export const SORTS = [
   { value: 'area_desc', label: 'Maior área' },
 ];
 
+// Sub-path the site is served under, e.g. '/imoveis' (empty = domain root). Must match next.config basePath.
+export const BASE_PATH = (process.env.NEXT_PUBLIC_BASE_PATH || '').replace(/\/$/, '');
+/** Path of a file in /public. next/image does not add basePath to string src, so we add it here. */
+export const asset = (path) => `${BASE_PATH}${path}`;
+
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
 export const SALES_WHATSAPP = process.env.NEXT_PUBLIC_SALES_WHATSAPP || '5511999999999';

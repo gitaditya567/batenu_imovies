@@ -16,21 +16,21 @@ const COLS = [
 
 export default function Footer() {
   return (
-    <footer className="relative isolate mt-20 overflow-hidden border-t border-line bg-elevated">
+    <footer className="relative isolate mt-16 overflow-hidden border-t border-line bg-elevated">
       {/* Texture: a faint dot grid that fades in towards the bottom, then the skyline along the bottom edge */}
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 -z-10 [background-image:radial-gradient(rgba(15,127,255,0.14)_1px,transparent_1px)] [background-size:18px_18px] [mask-image:linear-gradient(to_bottom,transparent,black_75%)]"
       />
-      <svg aria-hidden viewBox="0 0 1440 140" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-24 w-full text-brand-blue md:h-32">
+      <svg aria-hidden viewBox="0 0 1440 140" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-14 w-full text-brand-blue md:h-20">
         <path d={SKYLINE_BACK} fill="currentColor" opacity="0.06" />
         <path d={SKYLINE_FRONT} fill="currentColor" opacity="0.1" />
       </svg>
-      <div className="container pb-24 pt-14 md:pb-32">
-        <div className="grid gap-10 md:grid-cols-[1.4fr_repeat(4,1fr)]">
-          <div>
-            <Logo full />
-            <p className="mt-4 max-w-xs text-sm text-mute">A forma mais simples de encontrar, anunciar e fechar negócio com imóveis.</p>
+      <div className="container pb-14 pt-10 md:pb-20">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-[1.4fr_repeat(4,1fr)]">
+          <div className="col-span-2 md:col-span-1">
+            <Logo full height={84} />
+            <p className="mt-3 max-w-xs text-sm text-mute">A forma mais simples de encontrar, anunciar e fechar negócio com imóveis.</p>
           </div>
           {COLS.map((c) => (
             <div key={c.title}>
@@ -47,7 +47,7 @@ export default function Footer() {
             </div>
           ))}
         </div>
-        <div className="mt-12 flex flex-wrap justify-between gap-3 border-t border-line pt-6 text-xs text-mute">
+        <div className="mt-8 flex flex-wrap justify-between gap-3 border-t border-line pt-5 text-xs text-mute">
           <span>© {new Date().getFullYear()} Bateu Imóveis · Todos os direitos reservados</span>
           <span className="uppercase tracking-[0.3em]">Imóveis na palma da sua mão</span>
         </div>

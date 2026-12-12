@@ -1,7 +1,9 @@
-// Sample data for local development and demos. Photos are downloaded by download-photos.js into uploads/amostras.
-import { env } from '../config/env.js';
+// Sample data for local development and demos.
+// Demo photos point straight at the Unsplash CDN (free licence), so they show on any server without copying files.
+// The 'demo:' publicId tells deleteImage() never to delete them (they are shared by several listings).
+import { SAMPLE_PHOTOS } from './sample-photos.js';
 
-const photo = (file) => ({ url: `${env.publicApiUrl}/uploads/amostras/${file}`, publicId: `local:amostras/${file}` });
+const photo = (file) => ({ url: SAMPLE_PHOTOS[file], publicId: `demo:${file}` });
 const pad = (n) => String(n).padStart(2, '0');
 
 const sala = (i) => photo(`sala-${pad((i % 5) + 1)}.jpg`);

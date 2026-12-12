@@ -8,6 +8,7 @@ import Button from '@/components/ui/Button';
 import { Card, EmptyState, IconBox, SectionHeader } from '@/components/ui/misc';
 import { apiSafe } from '@/lib/api';
 import { brl, num } from '@/lib/format';
+import { asset } from '@/lib/constants';
 
 const CATEGORIES = [
   { icon: Home, label: 'Comprar imóvel', text: 'Apartamentos, casas e coberturas', href: '/busca?transaction=venda' },
@@ -31,7 +32,7 @@ export default async function HomePage() {
     <>
       <section className="relative isolate overflow-hidden bg-white">
         <Image
-          src="/images/home-hero-sao-paulo.jpg"
+          src={asset('/images/home-hero-sao-paulo.jpg')}
           alt="Ponte Estaiada e o skyline de São Paulo"
           fill
           priority
@@ -43,16 +44,17 @@ export default async function HomePage() {
         <div className="absolute inset-0 -z-10 bg-gradient-to-br from-soft/60 via-transparent to-transparent" />
         <div className="absolute inset-x-0 bottom-0 -z-10 h-32 bg-gradient-to-t from-white to-transparent" />
 
-        <div className="container flex min-h-[560px] flex-col justify-center py-16 md:min-h-[640px] lg:py-24">
-          <div className="max-w-3xl">
-            <span className="inline-flex items-center gap-2 rounded-full border border-brand-blue/20 bg-white/80 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.25em] text-brand-blue shadow-sm backdrop-blur">
+        {/* Compact on purpose: the search box must be visible on the first screen, even on 768px-tall laptops */}
+        <div className="container py-8 md:py-10 lg:py-12">
+          <div className="max-w-4xl">
+            <span className="inline-flex items-center gap-2 rounded-full border border-brand-blue/20 bg-white/80 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.25em] text-brand-blue shadow-sm backdrop-blur">
               <span className="h-1.5 w-1.5 rounded-full bg-brand-blue" /> Imóveis na palma da sua mão
             </span>
-            <h1 className="mt-5 text-[40px] font-bold leading-[1.05] tracking-tight text-brand-graphite md:text-[64px]">
+            <h1 className="mt-4 text-[34px] font-bold leading-[1.08] tracking-tight text-brand-graphite md:text-[46px] lg:text-[54px]">
               Encontrou. Gostou. <span className="text-brand-blue">Bateu.</span>
             </h1>
-            <p className="mt-5 max-w-xl text-base text-brand-graphite/75 md:text-lg">Imóveis para comprar e alugar com fotos revisadas, mapa e contato direto com o corretor ou proprietário.</p>
-            <div className="mt-9">
+            <p className="mt-3 max-w-2xl text-[15px] text-brand-graphite/75 md:text-base">Imóveis para comprar e alugar com fotos revisadas, mapa e contato direto com o corretor ou proprietário.</p>
+            <div className="mt-6">
               <SearchBox />
             </div>
           </div>
@@ -68,7 +70,7 @@ export default async function HomePage() {
           Foto: Palácio do Planalto · CC BY 2.0
         </a>
 
-        <div className="absolute bottom-8 right-8 hidden items-center gap-3 rounded-2xl border border-white/60 bg-white/85 p-3 pr-4 shadow-pop backdrop-blur-md xl:flex">
+        <div className="absolute bottom-8 right-8 hidden items-center gap-3 rounded-2xl border border-white/60 bg-white/85 p-3 pr-4 shadow-pop backdrop-blur-md 2xl:flex">
           <IconBox icon={ShieldCheck} className="h-10 w-10" />
           <div>
             <p className="text-[13px] font-semibold">Anúncios revisados</p>

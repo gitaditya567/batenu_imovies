@@ -77,7 +77,7 @@ export async function saveImage(file, baseUrl) {
 }
 
 export async function deleteImage(publicId) {
-  if (!publicId) return;
+  if (!publicId || publicId.startsWith('demo:')) return; // shared demo photos on a CDN: never delete
   if (publicId.startsWith('local:')) {
     const target = path.resolve(UPLOAD_DIR, publicId.slice(6));
     if (target.startsWith(UPLOAD_DIR + path.sep)) await fs.rm(target, { force: true });
